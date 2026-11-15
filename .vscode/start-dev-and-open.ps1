@@ -1,77 +1,57 @@
-﻿$ErrorActionPreference = "Stop"
-$siteDir = Join-Path $PSScriptRoot "..\site"
-$port = 3000
+﻿param([switch]$NoBrowser)
+$ErrorActionPreference = 'Stop'
 
-# 1) Encerrar tudo que ocupa a porta do servidor
-$pids = @()
+$localPort = 5173
+$localUrl = 'http://127.0.0.1:5173/'
+$localRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
+$launchMutex = [Threading.Mutex]::new($false, 'Local\VPC-local-server-5173')
+$ownsLaunchMutex = $false
 try {
-    $pids += (Get-NetTCPConnection -LocalPort $port -ErrorAction Stop | Select-Object -ExpandProperty OwningProcess)
-} catch {
-    $pids += (netstat -ano -p TCP | Select-String ":$port\s" | ForEach-Object { ($_ -split '\s+')[-1] })
-}
-
-$pids | Where-Object { $_ -and $_ -ne 0 } | Sort-Object -Unique | ForEach-Object {
-    $targetPid = [int]$_
-    try {
-        Stop-Process -Id $targetPid -Force -ErrorAction Stop
-        Write-Host "Processo $targetPid na porta $port encerrado."
-    } catch {
-        if (Get-Process -Id $targetPid -ErrorAction SilentlyContinue) {
-            Write-Warning "Não foi possível encerrar o processo $targetPid na porta ${port}: $($_.Exception.Message)"
+    try { $ownsLaunchMutex = $launchMutex.WaitOne(0) }
+    catch [Threading.AbandonedMutexException] { $ownsLaunchMutex = $true }
+    $listeners = @(Get-NetTCPConnection -LocalPort $localPort -State Listen -ErrorAction SilentlyContinue)
+    if ($listeners.Count -gt 0) {
+        foreach ($listener in $listeners) {
+            $current = Get-CimInstance Win32_Process -Filter "ProcessId = $($listener.OwningProcess)"
+            $belongsToProject = $false
+            for ($depth = 0; $current -and $depth -lt 12; $depth++) {
+                if ($current.CommandLine -and $current.CommandLine.IndexOf($localRoot, [StringComparison]::OrdinalIgnoreCase) -ge 0) { $belongsToProject = $true; break }
+                $current = Get-CimInstance Win32_Process -Filter "ProcessId = $($current.ParentProcessId)" -ErrorAction SilentlyContinue
+            }
+            if (-not $belongsToProject) { throw "Porta $localPort ocupada por outro processo. Nenhum processo foi encerrado." }
+        }
+        Invoke-WebRequest -Uri $localUrl -UseBasicParsing -TimeoutSec 10 | Out-Null
+        Write-Host "VPC_READY Servidor existente reutilizado: $localUrl"
+        if (-not $NoBrowser) { Start-Process $localUrl }
+        exit 0
+    }
+    if (-not $ownsLaunchMutex) { throw 'Esta aplicacao ja esta iniciando em outro terminal. Aguarde a inicializacao.' }
+$ErrorActionPreference = 'Stop'
+$siteDir = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\site'))
+Set-Location -LiteralPath $siteDir
+$browserJob = $null
+try {
+    if (-not $NoBrowser) {
+        $browserJob = Start-Job -ArgumentList $localUrl -ScriptBlock {
+            param($url)
+            $deadline = [DateTime]::UtcNow.AddSeconds(120)
+            while ([DateTime]::UtcNow -lt $deadline) {
+                try {
+                    $response = Invoke-WebRequest $url -UseBasicParsing -TimeoutSec 2
+                    if ($response.StatusCode -eq 200) { Start-Process $url; return }
+                } catch {}
+                Start-Sleep -Milliseconds 500
+            }
+            throw 'Servidor institucional nao respondeu em 120 segundos.'
         }
     }
+    & npm.cmd run dev
+    exit $LASTEXITCODE
+} finally {
+    if ($browserJob) { Stop-Job $browserJob; Remove-Job $browserJob -Force }
 }
 
-# 2) Encerrar todos os processos Python
-Get-Process -Name python, pythonw, py -ErrorAction SilentlyContinue | ForEach-Object {
-    $targetPid = $_.Id
-    if (-not (Get-Process -Id $targetPid -ErrorAction SilentlyContinue)) {
-        return
-    }
-    try {
-        Stop-Process -Id $targetPid -Force -ErrorAction Stop
-        Write-Host "Processo Python $targetPid encerrado."
-    } catch {
-        if (Get-Process -Id $targetPid -ErrorAction SilentlyContinue) {
-            Write-Warning "Não foi possível encerrar o processo Python ${targetPid}: $($_.Exception.Message)"
-        }
-    }
+} finally {
+    if ($ownsLaunchMutex) { $launchMutex.ReleaseMutex() }
+    $launchMutex.Dispose()
 }
-
-# 3) Remover o lock do vinext, que impede um novo servidor de subir
-$lockFile = Join-Path $siteDir ".vinext\dev\lock.json"
-if (Test-Path -LiteralPath $lockFile) {
-    try {
-        $lockPid = (Get-Content -LiteralPath $lockFile -Raw | ConvertFrom-Json).pid
-        $lockProc = Get-Process -Id $lockPid -ErrorAction SilentlyContinue
-        if ($lockProc -and $lockProc.ProcessName -eq "node") {
-            Stop-Process -Id $lockPid -Force -ErrorAction SilentlyContinue
-            Write-Host "Servidor anterior (PID $lockPid) encerrado."
-        }
-    } catch {
-        Write-Warning "Lock do vinext ilegível; será removido mesmo assim."
-    }
-    Remove-Item -LiteralPath $lockFile -Force -ErrorAction SilentlyContinue
-    Write-Host "Lock do vinext removido."
-}
-
-# 4) Iniciar o servidor de desenvolvimento
-Start-Process -FilePath "powershell.exe" -ArgumentList @("-NoExit", "-Command", "Set-Location -LiteralPath '$siteDir'; npm run dev") -WindowStyle Minimized
-
-$ready = $false
-for ($i = 0; $i -lt 30; $i++) {
-    try {
-        Invoke-WebRequest -Uri "http://localhost:$port" -UseBasicParsing -TimeoutSec 1 | Out-Null
-        $ready = $true
-        break
-    } catch {
-        Start-Sleep -Seconds 1
-    }
-}
-
-if (-not $ready) {
-    Write-Warning "O servidor não respondeu em 30s; abrindo o navegador mesmo assim."
-}
-
-# 5) Abrir a página inicial
-Start-Process "http://localhost:$port/"

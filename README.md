@@ -45,6 +45,8 @@ Arquivos em `legado/` e `documentacao/adiado/` não são especificações vigent
 
 ## Desenvolvimento local
 
+Task do VS Code: `VPC Institucional: iniciar e abrir página inicial`. Porta fixa 5173, independente do Layers (3000), GeoSpatial (8010) e Administrator (8020). A task mantém o servidor no terminal e reutiliza uma instância saudável do mesmo projeto.
+
 No Windows:
 
 ```powershell
@@ -52,7 +54,7 @@ cd site
 npm.cmd run dev
 ```
 
-Abrir `http://localhost:3000/` e `http://localhost:3000/ita`.
+Abrir `http://127.0.0.1:5173/` e `http://127.0.0.1:5173/ita`.
 
 Antes de concluir qualquer alteração:
 
