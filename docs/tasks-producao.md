@@ -30,6 +30,12 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/publish-production.p
 O modo de simulação não commita, sincroniza, publica ou abre navegador.
 `CheckOnly` testa somente a disponibilidade pública; não publica alterações.
 
+As operações HTTPS do GitHub, tanto no site como no repositório principal,
+usam a autenticação existente do GitHub CLI sem alterar a configuração Git
+nem gravar tokens. O processo filho não herda o askpass/IPC do VS Code.
+Falhas incluem o diagnóstico de stdout/stderr. Somente o fetch admite até
+três tentativas; commit, push e deploy não são repetidos automaticamente.
+
 ## Mensagem autom?tica de commit
 
 A task n?o solicita texto manual. Depois de preparar o stage, gera uma mensagem
