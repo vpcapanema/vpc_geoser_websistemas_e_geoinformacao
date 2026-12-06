@@ -1,10 +1,10 @@
 # Árvore completa do repositório
 
-**Gerado em:** 2026-11-15T18:59:08-03:00
+**Gerado em:** 2026-12-06T10:42:42-03:00
 **Raiz:** `R:\vpc_geoser_websistemas_e_geoinformacao`
-**Diretórios inventariados:** 79
-**Arquivos inventariados:** 590
-**Tamanho inventariado:** 293.5 MiB
+**Diretórios inventariados:** 80
+**Arquivos inventariados:** 594
+**Tamanho inventariado:** 293.6 MiB
 **Exclusão intencional:** conteúdo interno de `.git/`, `node_modules/`, `.next/`, `.vinext/`, `.wrangler/`, `dist/` e `tmp/`, por serem metadados, dependências ou artefatos gerados.
 
 ## Distribuição por extensão
@@ -17,13 +17,14 @@
 | `.svg` | 16 |
 | `.json` | 11 |
 | `.pdf` | 8 |
+| `.ps1` | 7 |
 | `.py` | 7 |
 | `.docx` | 6 |
-| `.ps1` | 5 |
 | `.txt` | 5 |
 | `.ts` | 4 |
 | `.css` | 3 |
 | `[sem extensão]` | 2 |
+| `.sql` | 2 |
 | `.code-workspace` | 2 |
 | `.csv` | 2 |
 | `.ico` | 2 |
@@ -46,14 +47,14 @@
 | `.gitignore` | arquivo | 1 | 133 B |
 | `.vscode/` | diretório | 3 | 4.4 KiB |
 | `AGENTS.md` | arquivo | 1 | 15.1 KiB |
-| `ARVORE_COMPLETA_REPOSITORIO.md` | arquivo | 1 | 46.3 KiB |
+| `ARVORE_COMPLETA_REPOSITORIO.md` | arquivo | 1 | 46.7 KiB |
 | `assets/` | diretório | 175 | 71.0 MiB |
 | `backup/` | diretório | 10 | 136.5 KiB |
 | `CLAUDE.md` | arquivo | 1 | 6.6 KiB |
 | `CONTEXTO_CODEX_VPC_WEBSISTEMAS.md` | arquivo | 1 | 15.5 KiB |
 | `desktop.ini` | arquivo | 1 | 71 B |
 | `DIRETRIZES_ENGENHARIA_OFICIAL_VPC.md` | arquivo | 1 | 2.9 KiB |
-| `docs/` | diretório | 3 | 40.3 KiB |
+| `docs/` | diretório | 3 | 40.7 KiB |
 | `docs_aplicacoes/` | diretório | 230 | 94.4 MiB |
 | `docs_aplicacoes.rar` | arquivo | 1 | 89.5 MiB |
 | `documentacao/` | diretório | 3 | 4.9 MiB |
@@ -61,6 +62,7 @@
 | `fontes/` | diretório | 6 | 4.1 MiB |
 | `IDENTIDADE_INSTITUCIONAL_OFICIAL_VPC.md` | arquivo | 1 | 5.0 KiB |
 | `INDICE_DOCUMENTACAO_OFICIAL.md` | arquivo | 1 | 2.4 KiB |
+| `itaa.session.sql` | arquivo | 1 | 109 B |
 | `legado/` | diretório | 11 | 2.1 MiB |
 | `MISSAO_FUNCAO_E_OFERTA_VPC.md` | arquivo | 1 | 15.9 KiB |
 | `MISSAO_VPC.md` | arquivo | 1 | 17.5 KiB |
@@ -68,9 +70,10 @@
 | `PLANO_PUBLICACAO_E_INFRAESTRUTURA_OFICIAL_VPC.md` | arquivo | 1 | 2.4 KiB |
 | `README.md` | arquivo | 1 | 3.9 KiB |
 | `scripts/` | diretório | 8 | 50.4 KiB |
-| `site/` | diretório | 90 | 14.5 MiB |
+| `site/` | diretório | 92 | 14.5 MiB |
 | `tmp/` | diretório | 0 | 0 B |
 | `vpc-geoser_websistemas_e_geoinformacao.code-workspace` | arquivo | 1 | 119 B |
+| `websistemas.session.sql` | arquivo | 1 | 0 B |
 
 ## Estrutura completa
 
@@ -302,7 +305,7 @@ vpc_geoser_websistemas_e_geoinformacao/
 ├── docs/
 │   ├── prompt-inicial-implantacao-tabelas.md (24.5 KiB)
 │   ├── prompt-layout-padrao-tabelas.md (13.6 KiB)
-│   └── tasks-producao.md (2.3 KiB)
+│   └── tasks-producao.md (2.7 KiB)
 ├── docs_aplicacoes/
 │   ├── prints_telas/
 │   │   ├── FAD-Stats/
@@ -655,7 +658,7 @@ vpc_geoser_websistemas_e_geoinformacao/
 │   │   └── territory-map.tsx (4.3 KiB)
 │   ├── dist/ [conteúdo técnico gerado omitido]
 │   ├── docs/
-│   │   └── tasks-producao.md (3.4 KiB)
+│   │   └── tasks-producao.md (5.5 KiB)
 │   ├── node_modules/ [conteúdo técnico gerado omitido]
 │   ├── outputs/
 │   │   ├── linkedin-lancamento-vpc/
@@ -719,15 +722,18 @@ vpc_geoser_websistemas_e_geoinformacao/
 │   │   ├── simbolo-vpc-satelite.png (781.4 KiB)
 │   │   └── vinicius-capanema.jpg (284.8 KiB)
 │   ├── scripts/
+│   │   ├── tests/
+│   │   │   └── publish-sites-workspace.test.ps1 (6.9 KiB)
 │   │   ├── production.json (221 B)
-│   │   ├── publish-production.ps1 (18.5 KiB)
-│   │   ├── publish-sites.ps1 (6.3 KiB)
+│   │   ├── publish-production.ps1 (21.1 KiB)
+│   │   ├── publish-sites-workspace.ps1 (12.6 KiB)
+│   │   ├── publish-sites.ps1 (5.6 KiB)
 │   │   └── sites-deployment.schema.json (536 B)
 │   ├── .gitignore (398 B)
 │   ├── .oxfmtrc.json (260 B)
 │   ├── .oxlintrc.json (1.4 KiB)
 │   ├── cspell.json (2.1 KiB)
-│   ├── middleware.ts (374 B)
+│   ├── middleware.ts (1.1 KiB)
 │   ├── next-env.d.ts (194 B)
 │   ├── next.config.ts (105 B)
 │   ├── package-lock.json (186.7 KiB)
@@ -739,7 +745,7 @@ vpc_geoser_websistemas_e_geoinformacao/
 ├── tmp/ [conteúdo técnico gerado omitido]
 ├── .gitignore (133 B)
 ├── AGENTS.md (15.1 KiB)
-├── ARVORE_COMPLETA_REPOSITORIO.md (46.3 KiB)
+├── ARVORE_COMPLETA_REPOSITORIO.md (46.7 KiB)
 ├── CLAUDE.md (6.6 KiB)
 ├── CONTEXTO_CODEX_VPC_WEBSISTEMAS.md (15.5 KiB)
 ├── desktop.ini (71 B)
@@ -748,9 +754,11 @@ vpc_geoser_websistemas_e_geoinformacao/
 ├── ESPECIFICACAO_SITE_INSTITUCIONAL_OFICIAL_VPC.md (5.3 KiB)
 ├── IDENTIDADE_INSTITUCIONAL_OFICIAL_VPC.md (5.0 KiB)
 ├── INDICE_DOCUMENTACAO_OFICIAL.md (2.4 KiB)
+├── itaa.session.sql (109 B)
 ├── MISSAO_FUNCAO_E_OFERTA_VPC.md (15.9 KiB)
 ├── MISSAO_VPC.md (17.5 KiB)
 ├── PLANO_PUBLICACAO_E_INFRAESTRUTURA_OFICIAL_VPC.md (2.4 KiB)
 ├── README.md (3.9 KiB)
-└── vpc-geoser_websistemas_e_geoinformacao.code-workspace (119 B)
+├── vpc-geoser_websistemas_e_geoinformacao.code-workspace (119 B)
+└── websistemas.session.sql (0 B)
 ```
