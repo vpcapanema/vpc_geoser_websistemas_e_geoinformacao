@@ -1,17 +1,17 @@
 # Árvore completa do repositório
 
-**Gerado em:** 2026-12-06T10:42:42-03:00
+**Gerado em:** 2026-12-11T01:27:36-03:00
 **Raiz:** `R:\vpc_geoser_websistemas_e_geoinformacao`
-**Diretórios inventariados:** 80
-**Arquivos inventariados:** 594
-**Tamanho inventariado:** 293.6 MiB
+**Diretórios inventariados:** 83
+**Arquivos inventariados:** 605
+**Tamanho inventariado:** 294.0 MiB
 **Exclusão intencional:** conteúdo interno de `.git/`, `node_modules/`, `.next/`, `.vinext/`, `.wrangler/`, `dist/` e `tmp/`, por serem metadados, dependências ou artefatos gerados.
 
 ## Distribuição por extensão
 
 | Extensão | Quantidade |
 |---|---:|
-| `.png` | 444 |
+| `.png` | 449 |
 | `.md` | 41 |
 | `.tsx` | 21 |
 | `.svg` | 16 |
@@ -19,9 +19,10 @@
 | `.pdf` | 8 |
 | `.ps1` | 7 |
 | `.py` | 7 |
+| `.txt` | 7 |
 | `.docx` | 6 |
-| `.txt` | 5 |
 | `.ts` | 4 |
+| `.woff2` | 4 |
 | `.css` | 3 |
 | `[sem extensão]` | 2 |
 | `.sql` | 2 |
@@ -70,7 +71,7 @@
 | `PLANO_PUBLICACAO_E_INFRAESTRUTURA_OFICIAL_VPC.md` | arquivo | 1 | 2.4 KiB |
 | `README.md` | arquivo | 1 | 3.9 KiB |
 | `scripts/` | diretório | 8 | 50.4 KiB |
-| `site/` | diretório | 92 | 14.5 MiB |
+| `site/` | diretório | 103 | 14.9 MiB |
 | `tmp/` | diretório | 0 | 0 B |
 | `vpc-geoser_websistemas_e_geoinformacao.code-workspace` | arquivo | 1 | 119 B |
 | `websistemas.session.sql` | arquivo | 1 | 0 B |
@@ -645,9 +646,9 @@ vpc_geoser_websistemas_e_geoinformacao/
 │   │   ├── sobre/
 │   │   │   ├── page.tsx (10.9 KiB)
 │   │   │   └── sobre.module.css (6.0 KiB)
-│   │   ├── areas-deck.tsx (14.3 KiB)
+│   │   ├── areas-deck.tsx (15.7 KiB)
 │   │   ├── favicon.ico (6.7 KiB)
-│   │   ├── globals.css (59.6 KiB)
+│   │   ├── globals.css (61.2 KiB)
 │   │   ├── hero-orbits.tsx (19.3 KiB)
 │   │   ├── hero-watermark.tsx (3.5 KiB)
 │   │   ├── layout.tsx (1.4 KiB)
@@ -658,7 +659,7 @@ vpc_geoser_websistemas_e_geoinformacao/
 │   │   └── territory-map.tsx (4.3 KiB)
 │   ├── dist/ [conteúdo técnico gerado omitido]
 │   ├── docs/
-│   │   └── tasks-producao.md (5.5 KiB)
+│   │   └── tasks-producao.md (5.6 KiB)
 │   ├── node_modules/ [conteúdo técnico gerado omitido]
 │   ├── outputs/
 │   │   ├── linkedin-lancamento-vpc/
@@ -679,10 +680,24 @@ vpc_geoser_websistemas_e_geoinformacao/
 │   │   │   ├── semil-sp-display.png (107.0 KiB)
 │   │   │   └── semil-sp.png (113.8 KiB)
 │   │   ├── fonts/
-│   │   │   └── exo-2/
-│   │   │       ├── Exo2-variable.ttf (296.8 KiB)
-│   │   │       └── OFL.txt (4.3 KiB)
+│   │   │   ├── exo-2/
+│   │   │   │   ├── Exo2-variable.ttf (296.8 KiB)
+│   │   │   │   └── OFL.txt (4.3 KiB)
+│   │   │   ├── montserrat/
+│   │   │   │   ├── montserrat-italic.woff2 (38.7 KiB)
+│   │   │   │   ├── montserrat-normal.woff2 (37.1 KiB)
+│   │   │   │   └── OFL-Montserrat.txt (4.3 KiB)
+│   │   │   └── rawline/
+│   │   │       ├── OFL-Rawline.txt (4.7 KiB)
+│   │   │       ├── rawline-500.woff2 (78.6 KiB)
+│   │   │       └── rawline-900.woff2 (78.1 KiB)
 │   │   ├── logos/
+│   │   │   ├── familia-pli/
+│   │   │   │   ├── fad.png (27.0 KiB)
+│   │   │   │   ├── hazard.png (31.9 KiB)
+│   │   │   │   ├── pli-marca.png (25.9 KiB)
+│   │   │   │   ├── sicard.png (29.1 KiB)
+│   │   │   │   └── sigma.png (38.1 KiB)
 │   │   │   ├── cropped-OSI-horizontal-large.webp (12.3 KiB)
 │   │   │   ├── fadstats-oficial.svg (617 B)
 │   │   │   ├── fadstats.png (524 B)
@@ -723,17 +738,17 @@ vpc_geoser_websistemas_e_geoinformacao/
 │   │   └── vinicius-capanema.jpg (284.8 KiB)
 │   ├── scripts/
 │   │   ├── tests/
-│   │   │   └── publish-sites-workspace.test.ps1 (6.9 KiB)
+│   │   │   └── publish-sites-workspace.test.ps1 (7.0 KiB)
 │   │   ├── production.json (221 B)
-│   │   ├── publish-production.ps1 (21.1 KiB)
+│   │   ├── publish-production.ps1 (22.7 KiB)
 │   │   ├── publish-sites-workspace.ps1 (12.6 KiB)
-│   │   ├── publish-sites.ps1 (5.6 KiB)
+│   │   ├── publish-sites.ps1 (6.1 KiB)
 │   │   └── sites-deployment.schema.json (536 B)
 │   ├── .gitignore (398 B)
 │   ├── .oxfmtrc.json (260 B)
 │   ├── .oxlintrc.json (1.4 KiB)
 │   ├── cspell.json (2.1 KiB)
-│   ├── middleware.ts (1.1 KiB)
+│   ├── middleware.ts (1.2 KiB)
 │   ├── next-env.d.ts (194 B)
 │   ├── next.config.ts (105 B)
 │   ├── package-lock.json (186.7 KiB)
