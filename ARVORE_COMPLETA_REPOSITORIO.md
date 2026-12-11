@@ -1,17 +1,17 @@
 # Árvore completa do repositório
 
-**Gerado em:** 2026-12-11T01:27:36-03:00
+**Gerado em:** 2026-12-11T03:36:16-03:00
 **Raiz:** `R:\vpc_geoser_websistemas_e_geoinformacao`
 **Diretórios inventariados:** 83
-**Arquivos inventariados:** 605
-**Tamanho inventariado:** 294.0 MiB
+**Arquivos inventariados:** 606
+**Tamanho inventariado:** 296.4 MiB
 **Exclusão intencional:** conteúdo interno de `.git/`, `node_modules/`, `.next/`, `.vinext/`, `.wrangler/`, `dist/` e `tmp/`, por serem metadados, dependências ou artefatos gerados.
 
 ## Distribuição por extensão
 
 | Extensão | Quantidade |
 |---|---:|
-| `.png` | 449 |
+| `.png` | 450 |
 | `.md` | 41 |
 | `.tsx` | 21 |
 | `.svg` | 16 |
@@ -48,7 +48,7 @@
 | `.gitignore` | arquivo | 1 | 133 B |
 | `.vscode/` | diretório | 3 | 4.4 KiB |
 | `AGENTS.md` | arquivo | 1 | 15.1 KiB |
-| `ARVORE_COMPLETA_REPOSITORIO.md` | arquivo | 1 | 46.7 KiB |
+| `ARVORE_COMPLETA_REPOSITORIO.md` | arquivo | 1 | 47.5 KiB |
 | `assets/` | diretório | 175 | 71.0 MiB |
 | `backup/` | diretório | 10 | 136.5 KiB |
 | `CLAUDE.md` | arquivo | 1 | 6.6 KiB |
@@ -71,7 +71,7 @@
 | `PLANO_PUBLICACAO_E_INFRAESTRUTURA_OFICIAL_VPC.md` | arquivo | 1 | 2.4 KiB |
 | `README.md` | arquivo | 1 | 3.9 KiB |
 | `scripts/` | diretório | 8 | 50.4 KiB |
-| `site/` | diretório | 103 | 14.9 MiB |
+| `site/` | diretório | 104 | 17.4 MiB |
 | `tmp/` | diretório | 0 | 0 B |
 | `vpc-geoser_websistemas_e_geoinformacao.code-workspace` | arquivo | 1 | 119 B |
 | `websistemas.session.sql` | arquivo | 1 | 0 B |
@@ -644,7 +644,7 @@ vpc_geoser_websistemas_e_geoinformacao/
 │   │   ├── privacidade/
 │   │   │   └── page.tsx (6.9 KiB)
 │   │   ├── sobre/
-│   │   │   ├── page.tsx (10.9 KiB)
+│   │   │   ├── page.tsx (11.0 KiB)
 │   │   │   └── sobre.module.css (6.0 KiB)
 │   │   ├── areas-deck.tsx (15.7 KiB)
 │   │   ├── favicon.ico (6.7 KiB)
@@ -735,6 +735,7 @@ vpc_geoser_websistemas_e_geoinformacao/
 │   │   ├── logo-vpc-oficial.png (465.8 KiB)
 │   │   ├── og-vpc.png (82.2 KiB)
 │   │   ├── simbolo-vpc-satelite.png (781.4 KiB)
+│   │   ├── vinicius-capanema-responsavel-tecnico.png (2.4 MiB)
 │   │   └── vinicius-capanema.jpg (284.8 KiB)
 │   ├── scripts/
 │   │   ├── tests/
@@ -751,8 +752,8 @@ vpc_geoser_websistemas_e_geoinformacao/
 │   ├── middleware.ts (1.2 KiB)
 │   ├── next-env.d.ts (194 B)
 │   ├── next.config.ts (105 B)
-│   ├── package-lock.json (186.7 KiB)
-│   ├── package.json (1.1 KiB)
+│   ├── package-lock.json (226.9 KiB)
+│   ├── package.json (1.2 KiB)
 │   ├── tsconfig.json (671 B)
 │   ├── tsconfig.tsbuildinfo (189.6 KiB)
 │   ├── vite.config.ts (1.9 KiB)
@@ -760,7 +761,7 @@ vpc_geoser_websistemas_e_geoinformacao/
 ├── tmp/ [conteúdo técnico gerado omitido]
 ├── .gitignore (133 B)
 ├── AGENTS.md (15.1 KiB)
-├── ARVORE_COMPLETA_REPOSITORIO.md (46.7 KiB)
+├── ARVORE_COMPLETA_REPOSITORIO.md (47.5 KiB)
 ├── CLAUDE.md (6.6 KiB)
 ├── CONTEXTO_CODEX_VPC_WEBSISTEMAS.md (15.5 KiB)
 ├── desktop.ini (71 B)
