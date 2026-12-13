@@ -1,9 +1,9 @@
 # Árvore completa do repositório
 
-**Gerado em:** 2026-12-11T03:36:16-03:00
+**Gerado em:** 2026-12-12T22:52:25-03:00
 **Raiz:** `R:\vpc_geoser_websistemas_e_geoinformacao`
-**Diretórios inventariados:** 83
-**Arquivos inventariados:** 606
+**Diretórios inventariados:** 84
+**Arquivos inventariados:** 607
 **Tamanho inventariado:** 296.4 MiB
 **Exclusão intencional:** conteúdo interno de `.git/`, `node_modules/`, `.next/`, `.vinext/`, `.wrangler/`, `dist/` e `tmp/`, por serem metadados, dependências ou artefatos gerados.
 
@@ -13,7 +13,7 @@
 |---|---:|
 | `.png` | 450 |
 | `.md` | 41 |
-| `.tsx` | 21 |
+| `.tsx` | 22 |
 | `.svg` | 16 |
 | `.json` | 11 |
 | `.pdf` | 8 |
@@ -48,7 +48,7 @@
 | `.gitignore` | arquivo | 1 | 133 B |
 | `.vscode/` | diretório | 3 | 4.4 KiB |
 | `AGENTS.md` | arquivo | 1 | 15.1 KiB |
-| `ARVORE_COMPLETA_REPOSITORIO.md` | arquivo | 1 | 47.5 KiB |
+| `ARVORE_COMPLETA_REPOSITORIO.md` | arquivo | 1 | 47.6 KiB |
 | `assets/` | diretório | 175 | 71.0 MiB |
 | `backup/` | diretório | 10 | 136.5 KiB |
 | `CLAUDE.md` | arquivo | 1 | 6.6 KiB |
@@ -71,7 +71,7 @@
 | `PLANO_PUBLICACAO_E_INFRAESTRUTURA_OFICIAL_VPC.md` | arquivo | 1 | 2.4 KiB |
 | `README.md` | arquivo | 1 | 3.9 KiB |
 | `scripts/` | diretório | 8 | 50.4 KiB |
-| `site/` | diretório | 104 | 17.4 MiB |
+| `site/` | diretório | 105 | 17.4 MiB |
 | `tmp/` | diretório | 0 | 0 B |
 | `vpc-geoser_websistemas_e_geoinformacao.code-workspace` | arquivo | 1 | 119 B |
 | `websistemas.session.sql` | arquivo | 1 | 0 B |
@@ -638,9 +638,11 @@ vpc_geoser_websistemas_e_geoinformacao/
 │   │   ├── curriculo/
 │   │   │   └── page.tsx (957 B)
 │   │   ├── curriculo-viniciuscapanema/
-│   │   │   └── page.tsx (868 B)
+│   │   │   └── page.tsx (1.2 KiB)
 │   │   ├── ita/
 │   │   │   └── page.tsx (8.4 KiB)
+│   │   ├── portfolio-viniciuscapanema/
+│   │   │   └── page.tsx (1.3 KiB)
 │   │   ├── privacidade/
 │   │   │   └── page.tsx (6.9 KiB)
 │   │   ├── sobre/
@@ -739,11 +741,11 @@ vpc_geoser_websistemas_e_geoinformacao/
 │   │   └── vinicius-capanema.jpg (284.8 KiB)
 │   ├── scripts/
 │   │   ├── tests/
-│   │   │   └── publish-sites-workspace.test.ps1 (7.0 KiB)
+│   │   │   └── publish-sites-workspace.test.ps1 (7.1 KiB)
 │   │   ├── production.json (221 B)
 │   │   ├── publish-production.ps1 (22.7 KiB)
-│   │   ├── publish-sites-workspace.ps1 (12.6 KiB)
-│   │   ├── publish-sites.ps1 (6.1 KiB)
+│   │   ├── publish-sites-workspace.ps1 (12.5 KiB)
+│   │   ├── publish-sites.ps1 (6.3 KiB)
 │   │   └── sites-deployment.schema.json (536 B)
 │   ├── .gitignore (398 B)
 │   ├── .oxfmtrc.json (260 B)
@@ -761,7 +763,7 @@ vpc_geoser_websistemas_e_geoinformacao/
 ├── tmp/ [conteúdo técnico gerado omitido]
 ├── .gitignore (133 B)
 ├── AGENTS.md (15.1 KiB)
-├── ARVORE_COMPLETA_REPOSITORIO.md (47.5 KiB)
+├── ARVORE_COMPLETA_REPOSITORIO.md (47.6 KiB)
 ├── CLAUDE.md (6.6 KiB)
 ├── CONTEXTO_CODEX_VPC_WEBSISTEMAS.md (15.5 KiB)
 ├── desktop.ini (71 B)
